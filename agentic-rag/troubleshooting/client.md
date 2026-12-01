@@ -4,7 +4,7 @@
 
 | Symptom | Check and next action |
 |---|---|
-| `5-client`, `client.py`, or the `client` target is missing | Confirm the numbered workshop checkout. The source archive may package the client alongside the coordination service; this walkthrough requires the workshop client directory. |
+| `scripts/client`, `client.py`, or the `client` target is missing | Confirm the lab root contains `scripts/client/client.py` and its Makefile. Use that canonical directory in the selected source checkout. |
 | Client cannot connect to port `10000` | Confirm the client is inside `lab` and the earlier service is still running at the fixed client URL. Do not substitute a host URL or an invented environment setting. |
 | Client exits with an API exception or timeout | Inspect the existing service logs for that attempt. The client has no request-error recovery handler. A client-side failure does not prove that all server-side work stopped. |
 | Response contains a limitation or a stop notice | Inspect the recorded outcome and enabled checks. HTTP success does not mean a research answer was released. |

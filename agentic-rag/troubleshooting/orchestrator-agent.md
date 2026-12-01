@@ -5,7 +5,7 @@
 | Symptom | Check and next action |
 |---|---|
 | Compose rejects a duplicate environment key | Retain one declaration each of `USE_EXTERNAL_ORCH_AI` and `USE_EXTERNAL_LLM_AI` in `lab.environment`, preserving their values. See Step 1. |
-| `src.host_agent` cannot be imported | Re-enter the Orchestrator package containing `Makefile` and `src/host_agent`. Check the numbered workshop directory versus the archive's `orchestrator_agent` directory. |
+| `src.host_agent` cannot be imported | Re-enter `scripts/orchestrator-agent/`, which contains `Makefile` and `src/host_agent`. |
 | Printed model settings differ between terminals | Compare their selected settings and inherited exports. Restore the Task 1 profile, then restart the affected service. |
 | Agent Card cannot be reached | Confirm the existing expert process is running and the configured base URL is reachable inside `lab`. Return to its earlier task for dependency diagnosis. |
 | Discovery succeeds but a later task fails | A card describes an interface, not downstream readiness. Inspect the expert status/warnings and its existing process logs. |
@@ -20,5 +20,5 @@
 | Audit verification reports valid but no record exists | Check the configured path and `records` count. Missing files are treated as empty valid chains; the HTTP rejection probe writes no record. |
 | Audit verification or append fails | Preserve the file and inspect permissions, disk space, and corruption. Do not alter the active chain or disable release checks as a repair. |
 | Audit records disappear after container replacement | The supplied Compose configuration has no persistent audit mount for `lab`. Container replacement does not preserve that local demonstration state. |
-| `make test` finds no tests | The supplied archive has no Orchestrator `tests/` directory, development requirements file, or `.env.example`, despite references in the technical overview. The local exercises here do not require those files. |
+| `make test` finds no tests | The lab has no Orchestrator `tests/` directory, development requirements file, or `.env.example`, despite references in the technical overview. The local exercises here do not require those files. |
 

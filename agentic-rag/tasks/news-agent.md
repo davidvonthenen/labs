@@ -74,11 +74,11 @@ podman compose exec lab bash
 Then run **inside each container shell**:
 
 ```bash
-cd /workspace/agentic-rag/2-news-agent
+cd /workspace/agentic-rag/scripts/news-agent
 pwd
 ```
 
-**Expected:** the working directory is the News Expert directory inside the supplied workspace; its legacy `2-news-agent` path resolves to the existing source.
+**Expected:** the working directory is the News Expert directory inside the supplied workspace; its canonical `scripts/news-agent` path contains the existing source.
 
 Use these terminal names throughout the task:
 
@@ -129,7 +129,7 @@ for label, value in (
 PY
 ```
 
-**Expected:** OpenSearch points to the configured Instaclustr-hosted instance; the displayed news index is the pre-populated corpus used by this workspace (the source default is `agenticrag-technews-vector-chunks`); the models match Task 1's selected profile; all three check categories and model review are enabled; correction attempts are `1`; raw-query auditing is `False`. The default embedding model is `Qwen/Qwen3-Embedding-0.6B`.
+**Expected:** OpenSearch points to the configured Instaclustr-hosted instance; the displayed news index is the pre-populated corpus used by this workspace (the source default is `agenticrag-technews-vector-chunks`); the models match Task 1's selected profile; all three check categories and model review are enabled; correction attempts are `1`; raw-query auditing is `False`. The default embedding model is `sentence-transformers/all-MiniLM-L6-v2`.
 
 This command prints selected settings, not credentials. Avoid publishing a full environment dump, `docker inspect`, or expanded Compose configuration.
 
@@ -239,7 +239,7 @@ CSV article
   -> store each original chunk, vector, and source metadata in OpenSearch
 ```
 
-The current command-line defaults are **2,048 characters per chunk**, **256 characters of overlap**, and **16 chunks per embedding batch**. A larger chunk can retain more context but mix topics; a smaller one can locate a precise fact but lose the explanation surrounding it. Overlap helps at boundaries while adding duplicate text and embedding/index work. These values are workshop choices, not universal optima.
+The current command-line defaults are **512 characters per chunk**, **128 characters of overlap**, and **16 chunks per embedding batch**. A larger chunk can retain more context but mix topics; a smaller one can locate a precise fact but lose the explanation surrounding it. Overlap helps at boundaries while adding duplicate text and embedding/index work. These values are workshop choices, not universal optima.
 
 A batch is a processing group, not a larger evidence chunk. The metadata-enriched embedding input helps associate a passage with its article, while the stored `text` remains the original chunk used as evidence. No text-generation model is used to rewrite those chunks during ingestion.
 
@@ -386,7 +386,7 @@ curl --fail --silent --show-error \
   http://127.0.0.1:9001/.well-known/agent-card.json | python -m json.tool
 ```
 
-**Expected:** health reports `status: "ok"`, the configured historical index, MCP URL, and model identifiers. The Agent Card advertises a JSON-RPC interface using protocol version `1.0` and the News Expert's capabilities. The archive pins `a2a-sdk==1.1.2`; that package version is not the advertised protocol version.
+**Expected:** health reports `status: "ok"`, the configured historical index, MCP URL, and model identifiers. The Agent Card advertises a JSON-RPC interface using protocol version `1.0` and the News Expert's capabilities. The lab pins `a2a-sdk==1.1.2`; that package version is not the advertised protocol version.
 
 Health confirms that this server responds and reports configuration. It does not run live OpenSearch, Tavily, or model probes. That is why the earlier checks and the next end-to-end queries are separate checkpoints.
 

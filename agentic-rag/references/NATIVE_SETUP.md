@@ -4,7 +4,7 @@ This is the alternative to the Python lab container in [Task 1](../tasks/introdu
 
 Choose one path. Native macOS on Apple Silicon uses the application's MLX runtime. Native Linux uses GGUF. On Windows, this guide uses an Ubuntu 24.04 WSL2 environment for Python and Make; it does not claim to configure a Windows-native C++ build of `llama-cpp-python`.
 
-The source archive and the container do not define an independent Windows-native installation procedure. The default Podman lab remains the consistent path for Windows attendees.
+The lab source and the container do not define an independent Windows-native installation procedure. The default Podman lab remains the consistent path for Windows attendees.
 
 ## 1. Prepare host tools and the repository
 
@@ -185,9 +185,9 @@ Keep the same environment active for subsequent tasks. You will use `OPENSEARCH_
 
 ### Native-only ingestion for Tasks 2 and 3
 
-The default development-container walkthrough uses pre-populated corpora on OpenSearch hosted by Instaclustr and skips ingestion. **This native setup still requires `make ingest` for both agents** to prepare the corpora in your own OpenSearch instance. Run these commands only after native setup and OpenSearch connectivity have been verified. Do not run them against the shared hosted workshop indices.
+The default development-container walkthrough uses pre-populated corpora on OpenSearch hosted by Instaclustr and skips ingestion. **This native setup requires `make ingest` for both agents before starting their MCP or A2A services** to prepare the corpora in your own OpenSearch instance. Run these commands only after native setup and OpenSearch connectivity have been verified. Do not run them against the shared hosted workshop indices.
 
-The source archive does not contain the datasets. Obtain the workshop inputs before continuing: the news CSV must be at `scripts/news-agent/ai_media_dataset_20250911-1000lines.csv`, and the text-converted filing `.md` files, with any metadata sidecars, must be under `scripts/financials-agent/quarterly_filings/`. These are the defaults used by the existing ingestion commands, not files supplied in this ZIP. Keep the same embedding model for ingestion and subsequent query retrieval.
+The lab does not contain the datasets. Obtain the workshop inputs before continuing: the news CSV must be at `scripts/news-agent/ai_media_dataset_20250911-1000lines.csv`, and the text-converted filing `.md` files, with any metadata sidecars, must be under `scripts/financials-agent/quarterly_filings/`. These are the defaults used by the existing ingestion commands, not files included in the lab. Keep the same embedding model for ingestion and subsequent query retrieval.
 
 **Repository root, native Python environment active, and your own OpenSearch connection verified:**
 
@@ -209,7 +209,7 @@ From the same **repository root and native environment**, prepare the filing cor
 
 [Financial Make target](../scripts/financials-agent/Makefile) · [Filing ingestion implementation](../scripts/financials-agent/src/ingest.py)
 
-Ingest each corpus before its corresponding task, then run [Task 2's corpus inspection](../tasks/news-agent.md#step-2-inspect-the-preloaded-historical-corpus) or [Task 3's corpus inspection](../tasks/financials-agent.md#step-2-inspect-the-preloaded-sec-corpus) from that agent's native source directory. Skip the container-entry commands and keep your native configuration active. Those read-only checks verify the indexed evidence before a generated answer depends on it. Rerun ingestion only when intentionally updating your own corpus, not as a routine retrieval or connection check.
+Ingest both corpora before starting either expert or MCP service, then run [Task 2's corpus inspection](../tasks/news-agent.md#step-2-inspect-the-preloaded-historical-corpus) or [Task 3's corpus inspection](../tasks/financials-agent.md#step-2-inspect-the-preloaded-sec-corpus) from that agent's native source directory. Skip the container-entry commands and keep your native configuration active. Those read-only checks verify the indexed evidence before a generated answer depends on it. Rerun ingestion only when intentionally updating your own corpus, not as a routine retrieval or connection check.
 
 ## ONLY Upon completion of the lab
 

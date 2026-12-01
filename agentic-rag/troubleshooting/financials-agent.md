@@ -20,4 +20,4 @@
 | A2A reports completion but the answer is withheld | Inspect `outcome`, final verification reasons, warnings, and source availability. Task completion is not release approval. |
 | `make audit` cannot find the file | Direct probes do not create it. Check the server's configured path; the Make target always uses `./logs/financials-audit.jsonl`. |
 | Audit chain fails or the latest answer has no record | Preserve the file and inspect Terminal B for append errors, permissions, disk space, or corruption. Do not edit/re-hash the active log to make it pass. |
-| `make test` reports no tests | A Make target exists, but the supplied source archive contains no financial test suite. This walkthrough uses the local governance checks above and does not require test installation. |
+| `make test` reports no tests | A Make target exists, but the lab contains no financial test suite. This walkthrough uses the local governance checks above and does not require test installation. |

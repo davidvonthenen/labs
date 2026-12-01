@@ -30,7 +30,7 @@ Later, **MCP** connects each specialist to bounded tools and data. **A2A** conne
 
 Install [Podman Desktop](https://podman-desktop.io/docs/installation). Enable a Compose provider using the [Podman Desktop Compose setup](https://podman-desktop.io/docs/compose/setting-up-compose). `podman compose` delegates to an external provider such as Docker Compose or `podman-compose`; installing Podman alone does not always install that provider. [Reference](https://docs.podman.io/en/latest/markdown/podman-compose.1.html)
 
-You also need an [OpenAI API key](https://platform.openai.com/) (or an OpenAI-compatible service, such as [Nebius TokenFactory](https://tokenfactory.nebius.com/)), a [FinnHub API key](https://finnhub.io/), and a [Tavily API key](https://www.tavily.com/), for the optional configuration, with access to the chosen models and available API quota. Model validation sends small paid requests. Internet access is needed for the development image, the hosted OpenSearch instance, model API calls, and the first embedding-model download. Tavily and Finnhub keys are **RERQUIRED** for the setup of your `.env` configuration file.
+You also need an [OpenAI API key](https://platform.openai.com/) (or an OpenAI-compatible service, such as [Nebius TokenFactory](https://tokenfactory.nebius.com/)), a [FinnHub API key](https://finnhub.io/), and a [Tavily API key](https://www.tavily.com/), for the optional configuration, with access to the chosen models and available API quota. Model validation sends small paid requests. Internet access is needed for the development image, the hosted OpenSearch instance, model API calls, and the first embedding-model download. Tavily and Finnhub keys are **REQUIRED** for the setup of your `.env` configuration file.
 
 For planning purposes, reserve roughly **4 CPU cores, 8 GiB of memory, and 30 GiB of free disk space** for the container environment. These are suggested workshop allocations, not measured minimum requirements. A machine with 16 GiB of total RAM should be sufficient for the operating system and all processes within this lab.
 
@@ -63,7 +63,7 @@ When a machine already exists, start that machine rather than initializing anoth
 
 ## Step 1: open the task directory
 
-Open the repository or extracted workshop distribution on your **host**. From its root, run:
+Open the lab checkout on your **host**. From its root, run:
 
 ```bash
 cd scripts/introduction
@@ -87,7 +87,7 @@ Shell environment variables take precedence over values in `.env`. Use a fresh h
 cp .env.openai.example .env
 ```
 
-Open `.env` in your editor and replace `<YOUR_OPENAI_API_KEY>`, `<YOUR_TAVILY_API_KEY>`, and `<YOUR_FUNNHUB_API_KEY>` values. The essential configuration is:
+Open `.env` in your editor and replace `<YOUR_OPENAI_API_KEY>`, `<YOUR_TAVILY_API_KEY>`, and `<YOUR_FINNHUB_API_KEY>` values. The essential configuration is:
 
 ```dotenv
 USE_EXTERNAL_AI=true
@@ -96,7 +96,7 @@ OPENAI_API_KEY=<YOUR_OPENAI_API_KEY>
 OPENAI_MODEL=gpt-5.4
 
 TAVILY_API_KEY=<YOUR_TAVILY_API_KEY>
-FINNHUB_API_KEY=<YOUR_FUNNHUB_API_KEY>
+FINNHUB_API_KEY=<YOUR_FINNHUB_API_KEY>
 ```
 
 Both the planning/verification role and the generation role will use OpenAI's API at `https://api.openai.com/v1`. GPT-5.4 exposes Chat Completions, the interface used by the supplied application. [Model reference](https://developers.openai.com/api/docs/models/gpt-5.4)
@@ -121,7 +121,7 @@ export EXTERNAL_ORCH_MAX_TOKENS="127000"
 export EXTERNAL_LLM_MAX_TOKENS="127000"
 
 export TAVILY_API_KEY=<YOUR_TAVILY_API_KEY>
-export FINNHUB_API_KEY=<YOUR_FUNNHUB_API_KEY>
+export FINNHUB_API_KEY=<YOUR_FINNHUB_API_KEY>
 ```
 
 Use these only in your private terminal and avoid exposing keys through screen sharing or saved shell history. The `.env` workflow works without translating `export` commands into PowerShell.
@@ -163,7 +163,7 @@ export EXTERNAL_LLM_MODEL="Qwen/Qwen3-30B-A3B-Instruct-2507"
 export EXTERNAL_LLM_MAX_TOKENS="127000"
 
 export TAVILY_API_KEY=<YOUR_TAVILY_API_KEY>
-export FINNHUB_API_KEY=<YOUR_FUNNHUB_API_KEY>
+export FINNHUB_API_KEY=<YOUR_FINNHUB_API_KEY>
 ```
 
 Nebius documents using the OpenAI client with this API base URL. The API key and exact model identifier belong to the provider, not to the OpenAI SDK. [Nebius quickstart](https://docs.tokenfactory.nebius.com/quickstart)
@@ -181,7 +181,7 @@ The two configurations above are the workshop author's reported tested providers
 
 For a third-party service, use `USE_EXTERNAL_AI=true` and set the URL, key, model, and output ceiling for **both** `EXTERNAL_ORCH_*` and `EXTERNAL_LLM_*`. Supply a base URL, not a URL ending in `/chat/completions`.
 
-Compatibility is not identical behavior. Models differ in sampling parameters, token limits, structured output, reasoning behavior, and access controls. The archived clients send `max_tokens`, `temperature`, and-in several calls-`top_p`. OpenAI documents `max_tokens` as deprecated in favor of `max_completion_tokens`. The validator intentionally tests the parameters that the source actually sends; it does not hide a mismatch by using a different request shape. [API parameter reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
+Compatibility is not identical behavior. Models differ in sampling parameters, token limits, structured output, reasoning behavior, and access controls. The current clients send `max_tokens`, `temperature`, and-in several calls-`top_p`. OpenAI documents `max_tokens` as deprecated in favor of `max_completion_tokens`. The validator intentionally tests the parameters that the source actually sends; it does not hide a mismatch by using a different request shape. [API parameter reference](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create)
 
 ## Step 3: start the development container
 
@@ -229,7 +229,7 @@ Now run these commands **inside the container**:
 pwd
 python --version
 python -m pip check
-ls 2-news-agent 3-financials-agent 4-orchestrator-agent
+ls scripts/news-agent scripts/financials-agent scripts/orchestrator-agent
 ```
 
 **Expected:** the working directory is `/workspace/agentic-rag`, Python reports `3.12.x`, pip reports no broken requirements, and all three application directories exist.
@@ -250,7 +250,7 @@ Run **inside the container**:
 python /opt/lab/validate_setup.py
 ```
 
-**Expected:** exit `0` and `READY FOR TASK 2` after the required checks pass. Review warnings and resolve failures before continuing. The exact check list and output come from the validator supplied in the development image, not from a validation script in this source archive.
+**Expected:** exit `0` and `READY FOR TASK 2` after the required checks pass. Review warnings and resolve failures before continuing. The exact check list and output come from the validator supplied in the development image, not from running a local validation script.
 
 The validator checks Python and the requested package versions, imports the ML dependencies, checks the three agent configurations in separate Python processes, and verifies governance remains enabled. For the default workshop path, the environment is one local workspace plus hosted OpenSearch, not a local database/Dashboards stack. The Step 2 corpus-inspection probes in Tasks 2 and 3 use each agent's configured OpenSearch client to inspect counts, mappings, and coverage without creating or changing indices. Complete those checks before initializing retrieval against the prepared corpus.
 

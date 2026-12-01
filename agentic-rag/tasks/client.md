@@ -36,7 +36,7 @@ podman compose exec lab bash
 In **both container shells**, run:
 
 ```bash
-cd /workspace/agentic-rag/5-client
+cd /workspace/agentic-rag/scripts/client
 pwd
 ```
 
@@ -186,9 +186,9 @@ By default, records are written relative to each service's working directory:
 
 | Record owner | Default path from the repository root |
 |---|---|
-| Request coordination | `4-orchestrator-agent/logs/orchestrator-audit.jsonl` |
-| News evidence | `2-news-agent/logs/news-agent-audit.jsonl` |
-| Financial evidence | `3-financials-agent/logs/financials-audit.jsonl` |
+| Request coordination | `scripts/orchestrator-agent/logs/orchestrator-audit.jsonl` |
+| News evidence | `scripts/news-agent/logs/news-agent-audit.jsonl` |
+| Financial evidence | `scripts/financials-agent/logs/financials-audit.jsonl` |
 
 The inspection script below loads each package's configured audit path in a separate Python process. This avoids mixing the packages' similarly named `src` modules. It reads the coordination record by the ID you provide, then follows its `specialist_audit_id` values to the evidence-owner records. It also runs the two available hash-chain verifiers. It does not submit another application request or modify an audit file.
 
@@ -197,7 +197,7 @@ A newly opened shell cannot recover exports made only in another shell. If a ser
 In the **Inspection terminal**:
 
 ```bash
-cd /workspace/agentic-rag/5-client
+cd /workspace/agentic-rag/scripts/client
 read -r -p "Routing-trace audit_id (Enter to list recent records): " ORCH_AUDIT_ID
 export ORCH_AUDIT_ID
 ```
@@ -214,10 +214,10 @@ from pathlib import Path
 
 root = Path("/workspace/agentic-rag")
 packages = {
-    "orchestrator": ("4-orchestrator-agent", "src.host_agent.config",
+    "orchestrator": ("scripts/orchestrator-agent", "src.host_agent.config",
                      "src.host_agent.audit"),
-    "news": ("2-news-agent", "src.common.config", None),
-    "financial": ("3-financials-agent", "src.common.config",
+    "news": ("scripts/news-agent", "src.common.config", None),
+    "financial": ("scripts/financials-agent", "src.common.config",
                   "src.financials_agent.audit"),
 }
 # Only needed for service paths configured in a different shell.

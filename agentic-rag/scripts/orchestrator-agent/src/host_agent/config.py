@@ -69,7 +69,7 @@ def _load_dotenv(env_file: str | None) -> None:
         return
 
     project_root = Path(__file__).resolve().parents[2]
-    for candidate in (Path.cwd() / ".env", project_root / ".env"):
+    for candidate in (Path.cwd() / ".env", project_root / ".env", project_root.parents[1] / ".env"):
         if candidate.exists():
             load_dotenv(candidate, override=False)
             return

@@ -62,7 +62,7 @@ Run this from the host directory containing the Compose file. When the environme
 In each **container shell**, locate and enter the Financial Expert directory:
 
 ```bash
-cd /workspace/agentic-rag/3-financials-agent
+cd /workspace/agentic-rag/scripts/financials-agent
 pwd
 ```
 
@@ -113,7 +113,7 @@ for label, value in (
 PY
 ```
 
-**Expected:** OpenSearch points to the configured Instaclustr-hosted instance; the displayed filing index is the pre-populated corpus used by this workspace (the source default is `agenticrag-finfile-vector-chunks`); `top_k` and candidates are both `3`; all three check categories are `True`; the audit path defaults to `./logs/financials-audit.jsonl`. The embedding default is `Qwen/Qwen3-Embedding-0.6B`. Model identifiers should match the profile validated in Task 1.
+**Expected:** OpenSearch points to the configured Instaclustr-hosted instance; the displayed filing index is the pre-populated corpus used by this workspace (the source default is `agenticrag-finfile-vector-chunks`); `top_k` and candidates are both `3`; all three check categories are `True`; the audit path defaults to `./logs/financials-audit.jsonl`. The embedding default is `sentence-transformers/all-MiniLM-L6-v2`. Model identifiers should match the profile validated in Task 1.
 
 This command prints selected settings, not credentials. Avoid publishing a full environment dump, `docker inspect`, or expanded Compose configuration.
 
@@ -182,13 +182,13 @@ PY
 
 **Expected:** a positive chunk count, a `keyword` mapping for `symbol`, and a `knn_vector` embedding field using Lucene HNSW and cosine similarity. Inspect the actual dimension rather than assuming one. The aggregation shows available symbols and their dated coverage. Bucket counts count **chunks**, not distinct filings.
 
-The latest `filing_date` present is not proof of complete coverage through that date, and `fiscal_period` describes a reporting period rather than when the document was filed. Some records may omit either field. Do not convert a date in a filename into a verified filing date or a hard corpus cutoff. The supplied source archive does not include the actual filing dataset or a corpus manifest establishing the hosted data's collection cutoff.
+The latest `filing_date` present is not proof of complete coverage through that date, and `fiscal_period` describes a reporting period rather than when the document was filed. Some records may omit either field. Do not convert a date in a filename into a verified filing date or a hard corpus cutoff. The lab does not include the actual filing dataset or a corpus manifest establishing the hosted data's collection cutoff.
 
 This probe inspects the hosted filing index directly; no local Dashboards instance is needed.
 
 ### What is different about SEC ingestion?
 
-The chunk-size tradeoffs are already covered in [Task 2: What ingestion already did](news-agent.md#what-ingestion-already-did). The current Financial Expert command uses the same **2,048-character chunks**, **256-character overlap**, and **16-item embedding batches**. The financial-specific differences are:
+The chunk-size tradeoffs are already covered in [Task 2: What ingestion already did](news-agent.md#what-ingestion-already-did). The current Financial Expert command uses the same **512-character chunks**, **128-character overlap**, and **16-item embedding batches**. The financial-specific differences are:
 
 | Detail | Current Financial Expert behavior | Why it matters |
 |---|---|---|

@@ -10,7 +10,7 @@ The Orchestrator communicates with the News and Financials Experts through [Agen
 
 ## Why Mixture of Experts
 
-The Mixture of Experts (MoE) architecture takes a traditional Feed-Forward Network (FFN) and processes it sequentially through layers, transforming the request process into an ensemble of parallel sub-networks, or expert agents (simply dubbed experts), orchestrated by a routing or gating mechanism.
+This lab applies the Mixture of Experts idea at the application level: a routing mechanism selects separately governed expert agents. It does not implement sparse neural-network MoE layers or train a router. Each expert combines domain-specific policy, evidence sources, tools, and model calls behind its own interface.
 
 Experts are domain experts in knowledge, but more importantly, in policy, workflow, and decision-making. The non-AI equivalent is a microservices architecture where each microservice is intentionally bound by a single function and where separation of concerns is the model; the generalized concept is [Vertical APIs](https://medium.com/point-nine-news/vertical-apis-308a44ef328e). In microservices, you wouldn't want a microservice to control behavior, policies, or workflows in both finance and healthcare... so why build AI solutions using a single foundational LLM backed by a single agent? This is the shift in how production AI solutions operate versus running [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) behind a black box.
 
